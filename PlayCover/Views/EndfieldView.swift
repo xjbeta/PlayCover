@@ -29,6 +29,7 @@ struct EndfieldView: View {
     @State private var fpsFix = false
     @State private var hapticsFix = false
     @State private var volumeBoost = 100.0
+    @State private var powerToastFix = true
 
     // MARK: - Shader cache
     @State var showShaderCacheAlert = false
@@ -100,6 +101,18 @@ struct EndfieldView: View {
                         }
                 }
                 Text("settings.endfield.volumeBoostHint")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                HStack {
+                    Toggle("settings.toggle.endfieldPowerToastFix", isOn: $powerToastFix)
+                        .onAppear { powerToastFix = settings.extraSettings.endfieldPowerToastFix }
+                        .onChange(of: powerToastFix) { _ in
+                            settings.extraSettings.endfieldPowerToastFix = powerToastFix
+                        }
+                    Spacer()
+                }
+                Text("settings.endfield.powerToastFixHint")
                     .font(.caption)
                     .foregroundColor(.secondary)
 

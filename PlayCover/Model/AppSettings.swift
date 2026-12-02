@@ -199,6 +199,8 @@ struct ExtraAppSettingsData: Codable {
     var endfieldFpsFix = false
     var endfieldHaptics = false
     var endfieldVolumeBoost: Double = 100
+    /// Endfield: silence the factory "consuming more power than you generate" toast.
+    var endfieldPowerToastFix = true
     var forcedRefreshRate: Int = 0
     init() {}
 
@@ -283,6 +285,8 @@ struct ExtraAppSettingsData: Codable {
         endfieldFpsFix = try container.decodeIfPresent(Bool.self, forKey: .endfieldFpsFix) ?? false
         endfieldHaptics = try container.decodeIfPresent(Bool.self, forKey: .endfieldHaptics) ?? false
         endfieldVolumeBoost = try container.decodeIfPresent(Double.self, forKey: .endfieldVolumeBoost) ?? 100
+        endfieldPowerToastFix = try container.decodeIfPresent(
+            Bool.self, forKey: .endfieldPowerToastFix) ?? true
         forcedRefreshRate = try container.decodeIfPresent(Int.self, forKey: .forcedRefreshRate) ?? 0
     }
 
@@ -366,6 +370,7 @@ struct ExtraAppSettingsData: Codable {
         if let val = overrides["endfieldFpsFix"] as? Bool { endfieldFpsFix = val }
         if let val = overrides["endfieldHaptics"] as? Bool { endfieldHaptics = val }
         if let val = overrides["endfieldVolumeBoost"] as? Double { endfieldVolumeBoost = val }
+        if let val = overrides["endfieldPowerToastFix"] as? Bool { endfieldPowerToastFix = val }
         if let val = overrides["forcedRefreshRate"] as? Int { forcedRefreshRate = val }
     }
 }
