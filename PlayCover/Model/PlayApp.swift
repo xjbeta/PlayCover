@@ -667,13 +667,24 @@ extension PlayApp {
     }
 
     func applyJinChanChanMicrophonePatch() {
+        let unityFramework = url.appendingPathComponent("Frameworks")
+            .appendingPathComponent("UnityFramework.framework")
+            .appendingPathComponent("UnityFramework")
+
         // Force UnityEngine.Application.HasUserAuthorization(Microphone) to return true
         let success = Macho.patch(
-            url: executable,
-            bytesToFind: Data([0x7F, 0x0A, 0x00, 0x71, 0x93, 0x02, 0x88, 0x1A, 0xE0, 0x03, 0x13, 0xAA]),
+            url: unityFramework,
+            bytesToFind: Data([0x64, 0x1A, 0x42, 0x7A, 0x93, 0x02, 0x88, 0x1A, 0xE0, 0x03, 0x13, 0xAA]),
             bytesToWrite: Data([0x20, 0x00, 0x80, 0xD2]),
             writeOffset: 8
         )
+        if success {
+            do {
+                try Shell.signMacho(unityFramework)
+            } catch {
+                print(error)
+            }
+        }
         print("Applying JinChanChan microphone patch... success: \(success)")
     }
 
