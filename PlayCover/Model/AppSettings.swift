@@ -196,6 +196,12 @@ struct ExtraAppSettingsData: Codable {
     var endfieldMouseDeltaScale: Double = 1.0
     var endfieldPluginFixes = false
     var endfieldResolutionFix = false
+    /// Endfield: force the 3D render target to the window resolution after settings refreshes.
+    /// Exposed in EndfieldView as an independent toggle.
+    var endfieldRenderTargetFix = false
+    /// Endfield: custom 3D render-target height; 0 means follow the window height.
+    /// Exposed in EndfieldView next to the toggle.
+    var endfieldRenderTargetHeight = 0
     var endfieldFpsFix = false
     var endfieldHaptics = false
     var endfieldVolumeBoost: Double = 100
@@ -282,6 +288,10 @@ struct ExtraAppSettingsData: Codable {
         endfieldMouseDeltaScale = try container.decodeIfPresent(Double.self, forKey: .endfieldMouseDeltaScale) ?? 1.0
         endfieldPluginFixes = try container.decodeIfPresent(Bool.self, forKey: .endfieldPluginFixes) ?? false
         endfieldResolutionFix = try container.decodeIfPresent(Bool.self, forKey: .endfieldResolutionFix) ?? false
+        endfieldRenderTargetFix = try container.decodeIfPresent(
+            Bool.self, forKey: .endfieldRenderTargetFix) ?? false
+        endfieldRenderTargetHeight = try container.decodeIfPresent(
+            Int.self, forKey: .endfieldRenderTargetHeight) ?? 0
         endfieldFpsFix = try container.decodeIfPresent(Bool.self, forKey: .endfieldFpsFix) ?? false
         endfieldHaptics = try container.decodeIfPresent(Bool.self, forKey: .endfieldHaptics) ?? false
         endfieldVolumeBoost = try container.decodeIfPresent(Double.self, forKey: .endfieldVolumeBoost) ?? 100
@@ -367,6 +377,8 @@ struct ExtraAppSettingsData: Codable {
         if let val = overrides["endfieldMouseDeltaScale"] as? Double { endfieldMouseDeltaScale = val }
         if let val = overrides["endfieldPluginFixes"] as? Bool { endfieldPluginFixes = val }
         if let val = overrides["endfieldResolutionFix"] as? Bool { endfieldResolutionFix = val }
+        if let val = overrides["endfieldRenderTargetFix"] as? Bool { endfieldRenderTargetFix = val }
+        if let val = overrides["endfieldRenderTargetHeight"] as? Int { endfieldRenderTargetHeight = val }
         if let val = overrides["endfieldFpsFix"] as? Bool { endfieldFpsFix = val }
         if let val = overrides["endfieldHaptics"] as? Bool { endfieldHaptics = val }
         if let val = overrides["endfieldVolumeBoost"] as? Double { endfieldVolumeBoost = val }

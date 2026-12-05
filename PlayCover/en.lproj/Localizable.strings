@@ -104,6 +104,11 @@
 "settings.toggle.wuwaCloudGameFixMouseIssue" = "Fix Wuwa Cloud Game Mouse issue";
 "settings.toggle.endfieldResolutionFix" = "Resolution Fix";
 "settings.endfield.resolutionFixHint" = "No longer pinned to the game's default 1080p; follows the Resolution and Resolution Scale settings in the graphics options.";
+"settings.toggle.endfieldRenderTargetFix" = "Custom 3D render target";
+"settings.endfield.renderTargetFixHint" = "Sets the 3D scene render target independently of UI and text resolution.\nA preset that is too high may cap the frame rate; check the game's frame rate in Metal Hub.";
+"settings.endfield.renderTargetHeight" = "3D render height (overrides in-game rendering scale)";
+"settings.endfield.renderTargetFollowWindow" = "Follow window";
+"settings.endfield.renderTargetHeightHint" = "PC render scale converted to 4K heights: 2160p, 1944p, 1728p, 1512p, 1296p, 1080p. Width follows the screen aspect ratio; values above Screen.height are clamped. A custom height is kept until you pick a preset.";
 "settings.toggle.endfieldFpsFix" = "Double the frame-rate tiers";
 "settings.endfield.fpsFixHint" = "30/45/60 → 60/90/120, and lifts the engine's internal frame-rate cap.";
 "settings.toggle.endfieldHaptics" = "Restore controller rumble";

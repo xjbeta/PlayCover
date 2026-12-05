@@ -3,17 +3,16 @@
 //  PlayCover
 //
 //  The dedicated Endfield tab in the app settings. It owns the Endfield-only tools:
-//  the three runtime fixes (resolution, fps x2, haptics), the shader-cache reset, and the
-//  libUnityDesktopMode-gated fixes (gamepad map key, mouse delta). They are kept out of the
-//  generic graphics tab.
+//  the four runtime fixes (resolution, 3D render target, fps x2, haptics), the
+//  shader-cache reset, and the libUnityDesktopMode-gated fixes (gamepad map key,
+//  mouse delta). They are kept out of the generic graphics tab.
 //
-//  The resolution / fps / haptics switches are plain settings flags: PlayTools reads them at
-//  launch and applies the fix in process memory (no on-disk patching, no re-signing).
+//  The runtime switches are plain settings flags: PlayTools reads them at launch and
+//  applies the fix in process memory (no on-disk patching, no re-signing).
 //
 
 import SwiftUI
 
-// swiftlint:disable:next type_body_length
 struct EndfieldView: View {
     @Binding var settings: AppSettings
     var app: PlayApp
@@ -26,7 +25,34 @@ struct EndfieldView: View {
 
     // MARK: - Runtime fixes
     @State private var resolutionFix = false
+    @State private var renderTargetFix = false
+    @State private var renderTargetHeight = 0
     @State private var fpsFix = false
+
+    /// PC render-scale tiers, converted to their actual 4K heights, plus 1080p.
+    /// 100/90/80/70/60/50% of 2160 = 2160/1944/1728/1512/1296/1080.
+    private struct RenderTargetPreset: Identifiable {
+        let height: Int
+        let title: String
+        var id: Int { height }
+    }
+
+    private static let renderTargetPresets: [RenderTargetPreset] = [
+        RenderTargetPreset(height: 2160, title: "2160p"),
+        RenderTargetPreset(height: 1944, title: "1944p"),
+        RenderTargetPreset(height: 1728, title: "1728p"),
+        RenderTargetPreset(height: 1512, title: "1512p"),
+        RenderTargetPreset(height: 1296, title: "1296p"),
+        RenderTargetPreset(height: 1080, title: "1080p")
+    ]
+
+    private func renderTargetTitle(_ height: Int) -> String {
+        if height == 0 {
+            return NSLocalizedString("settings.endfield.renderTargetFollowWindow", comment: "")
+        }
+        return Self.renderTargetPresets.first { $0.height == height }?.title ?? "\(height)p"
+    }
+
     @State private var hapticsFix = false
     @State private var volumeBoost = 100.0
     @State private var powerToastFix = true
@@ -61,6 +87,40 @@ struct EndfieldView: View {
                     Spacer()
                 }
                 Text("settings.endfield.resolutionFixHint")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                HStack(spacing: 8) {
+                    Toggle("settings.toggle.endfieldRenderTargetFix", isOn: $renderTargetFix)
+                        .labelsHidden()
+                        .help("settings.toggle.endfieldRenderTargetFix")
+                        .onAppear { renderTargetFix = settings.extraSettings.endfieldRenderTargetFix }
+                        .onChange(of: renderTargetFix) { _ in
+                            settings.extraSettings.endfieldRenderTargetFix = renderTargetFix
+                        }
+                    Text("settings.endfield.renderTargetHeight")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    Spacer(minLength: 8)
+                    Picker("", selection: $renderTargetHeight) {
+                        ForEach(Self.renderTargetPresets) { preset in
+                            Text(preset.title).tag(preset.height)
+                        }
+                        if !Self.renderTargetPresets.contains(where: { $0.height == renderTargetHeight }) {
+                            Text(renderTargetTitle(renderTargetHeight)).tag(renderTargetHeight)
+                        }
+                    }
+                    .fixedSize()
+                    .disabled(!renderTargetFix)
+                    .help("settings.endfield.renderTargetHeightHint")
+                    .onAppear {
+                        renderTargetHeight = settings.extraSettings.endfieldRenderTargetHeight
+                    }
+                    .onChange(of: renderTargetHeight) { value in
+                        settings.extraSettings.endfieldRenderTargetHeight = value
+                    }
+                }
+                Text("settings.endfield.renderTargetFixHint")
                     .font(.caption)
                     .foregroundColor(.secondary)
 

@@ -104,6 +104,11 @@
 "settings.toggle.wuwaCloudGameFixMouseIssue" = "修复云鸣潮鼠标适配问题";
 "settings.toggle.endfieldResolutionFix" = "修复分辨率";
 "settings.endfield.resolutionFixHint" = "不再锁死游戏默认的 1080p，改为跟随图像设置中的「分辨率」与「分辨率缩放」。";
+"settings.toggle.endfieldRenderTargetFix" = "自定义 3D 渲染目标";
+"settings.endfield.renderTargetFixHint" = "单独调整 3D 场景的渲染目标，不影响 UI 和文字分辨率。\n档位过高可能造成帧数被限制，请在 Metal Hub 中检查游戏帧数。";
+"settings.endfield.renderTargetHeight" = "3D 渲染高度（覆盖游戏内渲染倍率）";
+"settings.endfield.renderTargetFollowWindow" = "跟随窗口";
+"settings.endfield.renderTargetHeightHint" = "按 PC 渲染比例换算到 4K 高度：2160p、1944p、1728p、1512p、1296p、1080p。宽度按屏幕比例自动计算，超过 Screen 高度的值会被官方截断；当前自定义高度会保留，选中任一档后替换。";
 "settings.toggle.endfieldFpsFix" = "帧率档位翻倍";
 "settings.endfield.fpsFixHint" = "30/45/60 → 60/90/120；并解开引擎内部的帧率上限。";
 "settings.toggle.endfieldHaptics" = "恢复手柄震动";
