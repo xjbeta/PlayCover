@@ -41,9 +41,11 @@ The app settings get a dedicated **"Endfield" tab** containing the switches belo
 | Feature | Description |
 |---|---|
 | **Resolution Fix** | No longer pinned to the game's default 1080p; follows the "Resolution" and "Resolution Scale" options in the graphics settings |
+| **3D render height** | Sets the 3D scene render target independently of UI/text resolution. PC render-scale presets from 2160p to 1080p; an overly high tier may cap the frame rate — check the game's FPS in Metal Hub |
 | **Double the frame-rate tiers** | 30/45/60 → 60/90/120, and lifts the engine's internal frame-rate cap |
 | **Restore controller rumble** | Fixes broken rumble (never rumbles / normal attacks don't rumble) and adds multi-motor support (left/right grips + left/right triggers, graded output) |
 | **Volume boost** | Bypasses the in-game 100% volume cap (adds gain after Wwise renders), 100–150%, 100% = off |
+| **Hide power-shortage toast** | Suppresses the factory “consuming more power than you generate” warning toast |
 | **Clear Shader Cache** | Removes the warm-up marker so the game re-runs "Compiling Shader Cache" on next launch. Use after a macOS update when stutter appears |
 
 ### Fixes that require the keyboard/mouse plugin
