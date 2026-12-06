@@ -35,18 +35,22 @@ This repository is a **fork of [viatearz/PlayCover](https://github.com/viatearz/
 
 ## Endfield-specific features
 
-The app settings get a dedicated **"Endfield" tab** containing the switches below. Every switch is **gated to Endfield only**
+The app settings get a dedicated **"Endfield" tab** containing the settings below. Every setting is **gated to Endfield only**
 (bundle id `com.hypergryph.endfield` / `com.gryphline.endfield.ios`) and has no effect on other apps.
 
 | Feature | Description |
 |---|---|
+| **Clear Shader Cache** | Removes the warm-up marker so the game recompiles shaders on next launch; use it when stutter appears after a macOS update |
 | **Resolution Fix** | No longer pinned to the game's default 1080p; follows the "Resolution" and "Resolution Scale" options in the graphics settings |
-| **3D render height** | Sets the 3D scene render target independently of UI/text resolution. PC render-scale presets from 2160p to 1080p; an overly high tier may cap the frame rate — check the game's FPS in Metal Hub |
 | **Double the frame-rate tiers** | 30/45/60 → 60/90/120, and lifts the engine's internal frame-rate cap |
 | **Restore controller rumble** | Fixes broken rumble (never rumbles / normal attacks don't rumble) and adds multi-motor support (left/right grips + left/right triggers, graded output) |
 | **Volume boost** | Bypasses the in-game 100% volume cap (adds gain after Wwise renders), 100–150%, 100% = off |
 | **Hide power-shortage toast** | Suppresses the factory “consuming more power than you generate” warning toast |
-| **Clear Shader Cache** | Removes the warm-up marker so the game re-runs "Compiling Shader Cache" on next launch. Use after a macOS update when stutter appears |
+| **3D render height** | Sets the 3D scene render height independently; UI and text resolution are unaffected. Presets 1.0×–2.0× (1080p–2160p), width follows the window aspect ratio |
+| **View distance** | Scales the switch distance between real meshes and baked HLOD so distant objects keep more detailed meshes. 1.0× is the device-tier default; range 1.0×–3.0× |
+| **Texture-streaming budget** | Raises the global texture-streaming budget so character clothing and scene textures keep higher-resolution detail with fewer low-res textures. 1024–2560 MB in 512 MB steps |
+
+> 3D render height, View distance, and Texture-streaming budget significantly increase memory use and GPU load. Higher settings may cap the frame rate; check the game's frame rate in Metal HUD.
 
 ### Fixes that require the keyboard/mouse plugin
 
