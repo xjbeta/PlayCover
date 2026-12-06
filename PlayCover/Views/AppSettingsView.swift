@@ -31,6 +31,20 @@ struct AppSettingsView: View {
     @State private var currentTask = BlockingTask.none
     @State private var cache = DataCache.instance
 
+    /// The Endfield tab applies to both builds - CN (`com.hypergryph.endfield`) and
+    /// international (`com.gryphline.endfield.ios`). They share the same metadata, so one
+    /// implementation covers both.
+    private var isEndfield: Bool {
+        ["com.hypergryph.endfield", "com.gryphline.endfield.ios"]
+            .contains(viewModel.app.info.bundleIdentifier)
+    }
+
+    /// Tabs after Graphics shift by one when the Endfield tab is present, so the tags stay
+    /// contiguous and the chevron navigation keeps working.
+    private var endfieldTabOffset: Int {
+        isEndfield ? 1 : 0
+    }
+
     var body: some View {
         VStack {
             HStack {
@@ -84,12 +98,19 @@ struct AppSettingsView: View {
                     }
                     .tag(0)
                     .disabled(!(hasPlayTools ?? true))
-                GraphicsView(settings: $viewModel.settings)
+                GraphicsView(settings: $viewModel.settings, app: viewModel.app)
                     .tabItem {
                         Text("settings.tab.graphics")
                     }
                     .tag(1)
                     .disabled(!(hasPlayTools ?? true))
+                if isEndfield {
+                    EndfieldView(settings: $viewModel.settings, app: viewModel.app)
+                        .tabItem {
+                            Text("settings.tab.endfield")
+                        }
+                        .tag(2)
+                }
                 BypassesView(settings: $viewModel.settings,
                              hasPlayTools: $hasPlayTools,
                              task: $currentTask,
@@ -97,7 +118,7 @@ struct AppSettingsView: View {
                     .tabItem {
                         Text("settings.tab.bypasses")
                     }
-                    .tag(2)
+                    .tag(2 + endfieldTabOffset)
                     .disabled(!(hasPlayTools ?? true))
                 MiscView(settings: $viewModel.settings,
                          closeView: $closeView,
@@ -109,19 +130,19 @@ struct AppSettingsView: View {
                     .tabItem {
                         Text("settings.tab.misc")
                     }
-                    .tag(3)
+                    .tag(3 + endfieldTabOffset)
                 ExtrasView(settings: $viewModel.settings.extraSettings,
                            app: viewModel.app)
                    .tabItem {
                        Text("settings.tab.extras")
                    }
-                   .tag(4)
+                   .tag(4 + endfieldTabOffset)
                    .disabled(!(hasPlayTools ?? true))
                 InfoView(info: viewModel.app.info, hasPlayTools: (hasPlayTools ?? true))
                     .tabItem {
                         Text("settings.tab.info")
                     }
-                    .tag(5)
+                    .tag(5 + endfieldTabOffset)
             }
             .frame(minWidth: 500, minHeight: 250)
             HStack {
@@ -133,11 +154,11 @@ struct AppSettingsView: View {
                     }
                     .disabled(selectedTab == 0)
                     Button {
-                        selectedTab = min(selectedTab + 1, 5)
+                        selectedTab = min(selectedTab + 1, 5 + endfieldTabOffset)
                     } label: {
                         Image(systemName: "chevron.right")
                     }
-                    .disabled(selectedTab == 5)
+                    .disabled(selectedTab == 5 + endfieldTabOffset)
                 }
                 Spacer()
                 Button("settings.resetSettings") {
@@ -218,6 +239,7 @@ struct KeymappingView: View {
 // swiftlint:disable:next type_body_length
 struct GraphicsView: View {
     @Binding var settings: AppSettings
+    var app: PlayApp
     @State var customWidth = 1920
     @State var customHeight = 1080
     @State var showResolutionWarning = false
@@ -226,6 +248,7 @@ struct GraphicsView: View {
     @AppStorage("settings.toggle.hideTitleBar") private var hideTitleBar = false
     @AppStorage("settings.toggle.floatingWindow") private var floatingWindow = false
     @AppStorage("settings.settings.displayRotation") private var displayRotation = 0
+
     static var number: NumberFormatter {
         let formatter = NumberFormatter()
         formatter.numberStyle = .none
@@ -289,6 +312,23 @@ struct GraphicsView: View {
                     }
                     .frame(width: 250, alignment: .leading)
                     .help("settings.picker.adaptiveRes.help")
+                }
+                HStack {
+                    Text("settings.picker.forcedRefreshRate")
+                    Spacer()
+                    Picker("", selection: $settings.extraSettings.forcedRefreshRate) {
+                        Text("settings.picker.forcedRefreshRate.default").tag(0)
+                        Text("75 Hz").tag(75)
+                        Text("90 Hz").tag(90)
+                        Text("100 Hz").tag(100)
+                        Text("120 Hz").tag(120)
+                        Text("144 Hz").tag(144)
+                        Text("165 Hz").tag(165)
+                        Text("180 Hz").tag(180)
+                        Text("240 Hz").tag(240)
+                    }
+                    .frame(width: 250, alignment: .leading)
+                    .help("settings.picker.forcedRefreshRate.help")
                 }
                 HStack {
                     if settings.settings.resolution == 5 {
@@ -1529,7 +1569,13 @@ struct ExtrasView: View {
                         Spacer()
                     }
                 }
-
+                if overriddenKeys.contains("endfieldGamepadMapKey") {
+                    HStack {
+                        Toggle("settings.toggle.endfieldGamepadMapKey",
+                               isOn: $settings.endfieldGamepadMapKey)
+                        Spacer()
+                    }
+                }
                 Spacer().frame(height: 16)
                 HStack {
                     Button(!showAllOptions ? "settings.button.extras.showAllOptions" :

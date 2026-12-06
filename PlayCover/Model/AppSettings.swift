@@ -192,6 +192,28 @@ struct ExtraAppSettingsData: Codable {
     var fixPlayChainCreateKey = false
     var createMetalCacheSymlink = false
     var lordOfMysteriesLandscapeWebview = false
+    var endfieldGamepadMapKey = false
+    var endfieldMouseDeltaScale: Double = 1.0
+    var endfieldPluginFixes = false
+    var endfieldResolutionFix = false
+    /// Endfield: force the 3D render target to the window resolution after settings refreshes.
+    /// Exposed in EndfieldView as an independent toggle.
+    var endfieldRenderTargetFix = false
+    /// Endfield: custom 3D render-target height; 0 means follow the window height.
+    /// Exposed in EndfieldView next to the toggle.
+    var endfieldRenderTargetHeight = 0
+    var endfieldFpsFix = false
+    var endfieldHaptics = false
+    /// Endfield: multiplier on the streaming (HLOD) load radii; 1.0 = the game's own value.
+    /// Exposed in EndfieldView as a slider (1.0 ... 3.0).
+    var endfieldStreamingScale: Double = 1.0
+    /// Endfield: target texture-streaming budget in MB; 0 = off.
+    /// PlayTools pins MobileBudgetPercent to 0.5, so this is the applied budget.
+    var endfieldTextureStreamingBudget = 0
+    var endfieldVolumeBoost: Double = 100
+    /// Endfield: silence the factory "consuming more power than you generate" toast.
+    var endfieldPowerToastFix = true
+    var forcedRefreshRate: Int = 0
     var forceSetRequiresFullScreen = false
 
     init() {}
@@ -270,6 +292,24 @@ struct ExtraAppSettingsData: Codable {
         fixPlayChainCreateKey = try container.decodeIfPresent(Bool.self, forKey: .fixPlayChainCreateKey) ?? false
         createMetalCacheSymlink = try container.decodeIfPresent(Bool.self, forKey: .createMetalCacheSymlink) ?? false
         lordOfMysteriesLandscapeWebview = try container.decodeIfPresent(Bool.self, forKey: .lordOfMysteriesLandscapeWebview) ?? false
+        endfieldGamepadMapKey = try container.decodeIfPresent(Bool.self, forKey: .endfieldGamepadMapKey) ?? false
+        endfieldMouseDeltaScale = try container.decodeIfPresent(Double.self, forKey: .endfieldMouseDeltaScale) ?? 1.0
+        endfieldPluginFixes = try container.decodeIfPresent(Bool.self, forKey: .endfieldPluginFixes) ?? false
+        endfieldResolutionFix = try container.decodeIfPresent(Bool.self, forKey: .endfieldResolutionFix) ?? false
+        endfieldRenderTargetFix = try container.decodeIfPresent(
+            Bool.self, forKey: .endfieldRenderTargetFix) ?? false
+        endfieldRenderTargetHeight = try container.decodeIfPresent(
+            Int.self, forKey: .endfieldRenderTargetHeight) ?? 0
+        endfieldFpsFix = try container.decodeIfPresent(Bool.self, forKey: .endfieldFpsFix) ?? false
+        endfieldHaptics = try container.decodeIfPresent(Bool.self, forKey: .endfieldHaptics) ?? false
+        endfieldStreamingScale = try container.decodeIfPresent(
+            Double.self, forKey: .endfieldStreamingScale) ?? 1.0
+        endfieldTextureStreamingBudget = try container.decodeIfPresent(
+            Int.self, forKey: .endfieldTextureStreamingBudget) ?? 0
+        endfieldVolumeBoost = try container.decodeIfPresent(Double.self, forKey: .endfieldVolumeBoost) ?? 100
+        endfieldPowerToastFix = try container.decodeIfPresent(
+            Bool.self, forKey: .endfieldPowerToastFix) ?? true
+        forcedRefreshRate = try container.decodeIfPresent(Int.self, forKey: .forcedRefreshRate) ?? 0
         forceSetRequiresFullScreen = try container.decodeIfPresent(Bool.self, forKey: .forceSetRequiresFullScreen) ?? false
     }
 
@@ -346,6 +386,21 @@ struct ExtraAppSettingsData: Codable {
         if let val = overrides["fixPlayChainCreateKey"] as? Bool { fixPlayChainCreateKey = val }
         if let val = overrides["createMetalCacheSymlink"] as? Bool { createMetalCacheSymlink = val }
         if let val = overrides["lordOfMysteriesLandscapeWebview"] as? Bool { lordOfMysteriesLandscapeWebview = val }
+        if let val = overrides["endfieldGamepadMapKey"] as? Bool { endfieldGamepadMapKey = val }
+        if let val = overrides["endfieldMouseDeltaScale"] as? Double { endfieldMouseDeltaScale = val }
+        if let val = overrides["endfieldPluginFixes"] as? Bool { endfieldPluginFixes = val }
+        if let val = overrides["endfieldResolutionFix"] as? Bool { endfieldResolutionFix = val }
+        if let val = overrides["endfieldRenderTargetFix"] as? Bool { endfieldRenderTargetFix = val }
+        if let val = overrides["endfieldRenderTargetHeight"] as? Int { endfieldRenderTargetHeight = val }
+        if let val = overrides["endfieldFpsFix"] as? Bool { endfieldFpsFix = val }
+        if let val = overrides["endfieldHaptics"] as? Bool { endfieldHaptics = val }
+        if let val = overrides["endfieldStreamingScale"] as? Double { endfieldStreamingScale = val }
+        if let val = overrides["endfieldTextureStreamingBudget"] as? Int {
+            endfieldTextureStreamingBudget = val
+        }
+        if let val = overrides["endfieldVolumeBoost"] as? Double { endfieldVolumeBoost = val }
+        if let val = overrides["endfieldPowerToastFix"] as? Bool { endfieldPowerToastFix = val }
+        if let val = overrides["forcedRefreshRate"] as? Int { forcedRefreshRate = val }
         if let val = overrides["forceSetRequiresFullScreen"] as? Bool { forceSetRequiresFullScreen = val }
     }
 }
